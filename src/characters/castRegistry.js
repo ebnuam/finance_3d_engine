@@ -1,0 +1,103 @@
+/**
+ * Persistent Cast Registry for finance-3d-engine.
+ * Each character has distinct silhouette, proportions, hairstyle, outfit, and voice profile.
+ */
+export const CAST_REGISTRY = {
+  Alex: {
+    id: 'Alex',
+    role: 'Young Founder',
+    locked: true,
+    heightMeters: 1.76,
+    scale: 1.0,
+    build: { torsoWidth: 0.42, torsoDepth: 0.24, shoulderWidth: 0.50 },
+    palette: {
+      skin: '#E6B89C',
+      blush: '#E88D72',
+      hair: '#24201E',
+      jacket: '#1D3557',
+      shirt: '#F4F1EA',
+      accent: '#2A9D8F',
+      pants: '#334155',
+      shoeUpper: '#F8FAFC',
+      shoeSole: '#1E293B',
+    },
+    hairStyle: 'swept_side_part',
+    wardrobe: 'blazer_rolled',
+    lowerGarment: 'tapered_trousers',
+    footwear: 'sneakers',
+    accessories: { glasses: false, cap: false },
+    voice: {
+      lang: 'en-US',
+      msedge: 'en-US-AndrewNeural',
+      elevenlabsVoiceId: 'pNInz6obpgDQGcFmaJgB',
+      rate: '+0%',
+      pitch: '+0Hz',
+    },
+  },
+  Claire: {
+    id: 'Claire',
+    role: 'CPA / Tax Strategist',
+    locked: true,
+    heightMeters: 1.68,
+    scale: 0.96,
+    build: { torsoWidth: 0.37, torsoDepth: 0.21, shoulderWidth: 0.43 },
+    palette: {
+      skin: '#F1CCB9',
+      blush: '#EB8F82',
+      hair: '#4A2C22',
+      jacket: '#6B2D5C',
+      shirt: '#FAF7F2',
+      accent: '#D4A373',
+      pants: '#2B2D42',
+      shoeUpper: '#1F2421',
+      shoeSole: '#111827',
+    },
+    hairStyle: 'shoulder_waves',
+    wardrobe: 'structured_blazer',
+    lowerGarment: 'aline_skirt',
+    footwear: 'loafers',
+    accessories: { glasses: true, cap: false },
+    voice: {
+      lang: 'en-US',
+      msedge: 'en-US-AvaNeural',
+      elevenlabsVoiceId: '21m00Tcm4TlvDq8ikWAM',
+      rate: '+0%',
+      pitch: '+0Hz',
+    },
+  },
+  Max: {
+    id: 'Max',
+    role: 'Impulsive Consumer',
+    locked: true,
+    heightMeters: 1.78,
+    scale: 1.02,
+    build: { torsoWidth: 0.45, torsoDepth: 0.26, shoulderWidth: 0.53 },
+    palette: {
+      skin: '#D69772',
+      blush: '#DF7A66',
+      hair: '#1D1B1A',
+      jacket: '#E76F51',
+      shirt: '#F4A261',
+      accent: '#E9C46A',
+      pants: '#1E293B',
+      shoeUpper: '#E9C46A',
+      shoeSole: '#F8FAFC',
+    },
+    hairStyle: 'curly_cap',
+    wardrobe: 'varsity_hoodie',
+    lowerGarment: 'relaxed_jeans',
+    footwear: 'hi_tops',
+    accessories: { glasses: false, cap: true },
+    voice: {
+      lang: 'en-US',
+      msedge: 'en-US-BrianNeural',
+      elevenlabsVoiceId: 'TxGEqnHWrfWFTfGW9XjX',
+      rate: '+0%',
+      pitch: '+0Hz',
+    },
+  },
+};
+
+export function getCastMember(name) {
+  return CAST_REGISTRY[name] || CAST_REGISTRY.Alex;
+}

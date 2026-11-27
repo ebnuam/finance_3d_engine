@@ -1,0 +1,29 @@
+{
+  "name": "finance-3d-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless 3D Shorts/Reels production engine for Personal Finance, Accounting, Tax & Business Mindset",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "render": "node scripts/render-episode.mjs",
+    "test:viseme": "node scripts/lib/wav-rms-viseme-aligner.mjs --self-test",
+    "test:validate": "node scripts/validate-episode.mjs --episode episodes/demo_tax_writeoff/episode.json"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "ffmpeg-static": "^5.3.0",
+    "msedge-tts": "^2.1.1",
+    "playwright": "^1.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

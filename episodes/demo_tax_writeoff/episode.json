@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "id": "demo_tax_writeoff",
+    "title": "Why Rich People Don't Buy Cars With Cash - Tax Write-Off Explained",
+    "topic": "Personal Finance, Tax Strategy & Business Mindset",
+    "aspect": "9:16",
+    "fps": 24,
+    "lang": "en-US"
+  },
+  "cast": ["Alex", "Claire", "Max"],
+  "scenes": [
+    {
+      "id": "scene_01_hook",
+      "location": "CoffeeShopTable",
+      "headline": "NEVER BUY A $65K CAR WITH CASH?",
+      "subheadline": "THE $22,750 TAX MISTAKE",
+      "callout": {
+        "value": "$65,000",
+        "label": "CASH PAID UPFRONT",
+        "tone": "coral"
+      },
+      "camera": {
+        "preset": "two_shot",
+        "zoomPush": 0.14
+      },
+      "actors": [
+        {
+          "name": "Max",
+          "position": [-0.52, 0, 0.35],
+          "rotationY": 0.34,
+          "pose": "confident",
+          "emotion": "happy",
+          "gazeAt": "Alex"
+        },
+        {
+          "name": "Alex",
+          "position": [0.52, 0, 0.35],
+          "rotationY": -0.34,
+          "pose": "idle",
+          "emotion": "curious",
+          "gazeAt": "Max"
+        }
+      ],
+      "props": [
+        {
+          "type": "CashStack",
+          "position": [0, 0.77, -0.45],
+          "scale": 0.95,
+          "label": "$65,000",
+          "bundles": 5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Max",
+          "text": "I finally saved sixty-five grand! Today I am buying my dream SUV in full cash.",
+          "pose": "confident",
+          "emotion": "happy",
+          "sfx": "cash",
+          "pauseAfterSec": 0.20
+        },
+        {
+          "speaker": "Alex",
+          "text": "Hold on, Max! Paying cash could be the biggest tax mistake you make all year.",
+          "pose": "explaining",
+          "emotion": "shocked",
+          "sfx": "pop",
+          "pauseAfterSec": 0.25
+        }
+      ]
+    },
+    {
+      "id": "scene_02_sec179",
+      "location": "ModernAccountingOffice",
+      "headline": "SECTION 179 TAX WRITE-OFF",
+      "subheadline": "REAL CPA STRATEGY",
+      "callout": {
+        "value": "100% DEDUCT",
+        "label": "HEAVY BUSINESS VEHICLE (>6,000 LBS)",
+        "tone": "emerald"
+      },
+      "camera": {
+        "preset": "two_shot",
+        "zoomPush": 0.12
+      },
+      "actors": [
+        {
+          "name": "Max",
+          "position": [-0.54, 0, 0.36],
+          "rotationY": 0.36,
+          "pose": "skeptical",
+          "emotion": "curious",
+          "gazeAt": "Claire"
+        },
+        {
+          "name": "Claire",
+          "position": [0.54, 0, 0.34],
+          "rotationY": -0.34,
+          "pose": "explaining",
+          "emotion": "confident",
+          "gazeAt": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "TaxDocumentCard",
+          "position": [0, 1.32, -0.35],
+          "scale": 0.80,
+          "title": "SECTION 179",
+          "subtitle": "GVWR > 6,000 LBS",
+          "amount": "-$22,750 TAX",
+          "badge": "QUALIFIED"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Max",
+          "text": "Wait, why? No loan, no interest, right? What am I missing?",
+          "pose": "skeptical",
+          "emotion": "curious",
+          "pauseAfterSec": 0.18
+        },
+        {
+          "speaker": "Claire",
+          "text": "You lose liquidity and tax leverage. If your business buys a qualifying SUV over six thousand pounds, Section One Seventy-Nine lets you deduct it right away.",
+          "pose": "explaining",
+          "emotion": "confident",
+          "sfx": "pop",
+          "pauseAfterSec": 0.25
+        }
+      ]
+    },
+    {
+      "id": "scene_03_math",
+      "location": "MinimalistStageWith3DChart",
+      "headline": "FOLLOW THE WEALTH MATH",
+      "subheadline": "TAX SAVINGS + INVESTED CAPITAL",
+      "callout": {
+        "value": "+$22,750",
+        "label": "IMMEDIATE TAX BILL REDUCTION",
+        "tone": "emerald"
+      },
+      "camera": {
+        "preset": "prop_focus",
+        "zoomPush": 0.16
+      },
+      "actors": [
+        {
+          "name": "Claire",
+          "position": [-0.56, 0, 0.38],
+          "rotationY": 0.32,
+          "pose": "pointing",
+          "emotion": "confident",
+          "gazeAt": "camera"
+        },
+        {
+          "name": "Alex",
+          "position": [0.56, 0, 0.38],
+          "rotationY": -0.32,
+          "pose": "explaining",
+          "emotion": "happy",
+          "gazeAt": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "Floating3DBarChart",
+          "position": [0, 0.72, -0.45],
+          "scale": 0.74,
+          "title": "CASH VS WRITE-OFF",
+          "bars": [
+            { "label": "CASH OUT", "value": "-$65K", "height": 0.85, "color": "#EF4444" },
+            { "label": "TAX SAVED", "value": "+$22.7K", "height": 0.50, "color": "#10B981" },
+            { "label": "KEPT CASH", "value": "$55K", "height": 0.72, "color": "#F59E0B" }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Claire",
+          "text": "In a thirty-five percent bracket, that cuts your tax bill by twenty-two thousand seven hundred fifty dollars.",
+          "pose": "pointing",
+          "emotion": "confident",
+          "sfx": "cash",
+          "pauseAfterSec": 0.18
+        },
+        {
+          "speaker": "Alex",
+          "text": "Instead of draining cash, put ten grand down, finance the rest, and keep fifty-five thousand compounding for you.",
+          "pose": "explaining",
+          "emotion": "happy",
+          "pauseAfterSec": 0.25
+        }
+      ]
+    },
+    {
+      "id": "scene_04_takeaway",
+      "location": "ModernAccountingOffice",
+      "headline": "DON'T BURN YOUR CASH",
+      "subheadline": "USE TAXES & CASHFLOW",
+      "callout": {
+        "value": ">50% BIZ",
+        "label": "REQUIRED BUSINESS USE RULE",
+        "tone": "gold"
+      },
+      "camera": {
+        "preset": "two_shot",
+        "zoomPush": 0.10
+      },
+      "actors": [
+        {
+          "name": "Max",
+          "position": [-0.52, 0, 0.36],
+          "rotationY": 0.34,
+          "pose": "shocked",
+          "emotion": "shocked",
+          "gazeAt": "Claire"
+        },
+        {
+          "name": "Claire",
+          "position": [0.52, 0, 0.36],
+          "rotationY": -0.34,
+          "pose": "confident",
+          "emotion": "happy",
+          "gazeAt": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "LedgerScreen",
+          "position": [0, 1.38, -0.42],
+          "scale": 0.76,
+          "title": "SMART BUYER CHECKLIST",
+          "rows": [
+            { "label": "BUSINESS USE", "value": "OVER 50%", "color": "#38BDF8" },
+            { "label": "SEC 179 TAX CUT", "value": "+$22,750", "color": "#34D399" },
+            { "label": "CASH KEPT INVESTED", "value": "$55,000", "color": "#FBBF24" }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Max",
+          "text": "Whoa! So rich founders make taxes and cashflow pay for the ride!",
+          "pose": "shocked",
+          "emotion": "shocked",
+          "sfx": "pop",
+          "pauseAfterSec": 0.18
+        },
+        {
+          "speaker": "Claire",
+          "text": "Yes, as long as it is used over fifty percent for real business. Subscribe for smarter tax math!",
+          "pose": "confident",
+          "emotion": "happy",
+          "pauseAfterSec": 0.45
+        }
+      ]
+    }
+  ]
+}
