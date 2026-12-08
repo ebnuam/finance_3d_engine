@@ -7,38 +7,74 @@ import { LocationPreset } from '../environments/Locations.jsx';
 import { FinanceProp } from '../props/FinanceProps.jsx';
 
 const CAMERA_PRESETS_PORTRAIT = {
-  two_shot: { position: [0, 1.48, 4.35], target: [0, 1.12, 0.15], fov: 43 },
-  wide: { position: [0, 1.70, 4.95], target: [0, 1.10, 0.0], fov: 44 },
-  speaker_closeup_left: { position: [-0.50, 1.48, 2.55], target: [-0.50, 1.26, 0.30], fov: 36 },
-  speaker_closeup_right: { position: [0.50, 1.48, 2.55], target: [0.50, 1.26, 0.30], fov: 36 },
-  speaker_closeup_center: { position: [0, 1.48, 2.55], target: [0, 1.26, 0.2], fov: 36 },
-  prop_focus: { position: [0, 1.46, 4.35], target: [0, 1.12, 0.0], fov: 43 },
+  two_shot: { position: [0, 1.46, 4.10], target: [0, 1.14, 0.12], fov: 41 },
+  wide: { position: [0, 1.66, 4.75], target: [0, 1.12, 0.0], fov: 43 },
+  speaker_closeup_left: { position: [-0.22, 1.46, 2.55], target: [-0.46, 1.24, 0.30], fov: 35 },
+  speaker_closeup_right: { position: [0.22, 1.46, 2.55], target: [0.46, 1.24, 0.30], fov: 35 },
+  speaker_closeup_center: { position: [0, 1.46, 2.50], target: [0, 1.24, 0.22], fov: 35 },
+  prop_focus: { position: [0.12, 1.44, 3.65], target: [0, 1.16, -0.10], fov: 39 },
 };
 
 const CAMERA_PRESETS_LANDSCAPE = {
-  two_shot: { position: [0, 1.48, 3.15], target: [0, 1.12, 0.15], fov: 36 },
-  wide: { position: [0, 1.68, 3.85], target: [0, 1.10, 0.0], fov: 38 },
-  speaker_closeup_left: { position: [-0.55, 1.46, 1.95], target: [-0.62, 1.26, 0.28], fov: 32 },
-  speaker_closeup_right: { position: [0.55, 1.46, 1.95], target: [0.62, 1.26, 0.28], fov: 32 },
-  speaker_closeup_center: { position: [0, 1.46, 1.95], target: [0, 1.26, 0.2], fov: 32 },
-  prop_focus: { position: [0.15, 1.45, 2.55], target: [0, 1.20, -0.05], fov: 35 },
+  two_shot: { position: [0, 1.46, 3.05], target: [0, 1.14, 0.12], fov: 36 },
+  wide: { position: [0, 1.66, 3.75], target: [0, 1.12, 0.0], fov: 38 },
+  speaker_closeup_left: { position: [-0.30, 1.44, 2.00], target: [-0.54, 1.24, 0.28], fov: 32 },
+  speaker_closeup_right: { position: [0.30, 1.44, 2.00], target: [0.54, 1.24, 0.28], fov: 32 },
+  speaker_closeup_center: { position: [0, 1.44, 1.98], target: [0, 1.24, 0.22], fov: 32 },
+  prop_focus: { position: [0.18, 1.44, 2.48], target: [0, 1.20, -0.08], fov: 35 },
 };
 
-function resolveCamera(scene, aspect, localTimeSec, sceneDuration) {
+/**
+ * Motivated Auto-Dynamic Camera:
+ * Prevents static 10-second shots by cutting cleanly between establishing two-shot,
+ * active speaker medium close-ups, and prop punch-ins aligned with dialogue beats.
+ */
+function resolveCamera(scene, activeLine, activeLineIdx, aspect, localTimeSec, sceneDuration) {
   const presets = aspect === '16:9' ? CAMERA_PRESETS_LANDSCAPE : CAMERA_PRESETS_PORTRAIT;
   const camCfg = scene.camera || {};
-  const preset = presets[camCfg.preset] || presets.two_shot;
+  let chosenPresetKey = camCfg.preset || 'two_shot';
+
+  const autoDynamic = camCfg.autoDynamic !== false && !camCfg.position;
+  const actors = scene.actors || [];
+
+  if (autoDynamic && activeLine && activeLine.speaker && activeLine.speaker !== 'Narrator') {
+    const speakerActor = actors.find((a) => a.name === activeLine.speaker);
+    const lineElapsed = Math.max(0, (scene.startSec || 0) + localTimeSec - (activeLine.startSec || 0));
+    const lineDur = Math.max(0.5, (activeLine.endSec || 1) - (activeLine.startSec || 0));
+    const lineProg = lineElapsed / lineDur;
+
+    // First 1.2s of scene establishes full room/cast; then dynamically cut to speaker or prop!
+    if (localTimeSec > 1.25 && speakerActor) {
+      const sx = (speakerActor.position || [0, 0, 0])[0];
+      if (chosenPresetKey === 'prop_focus' && lineProg < 0.55) {
+        chosenPresetKey = 'prop_focus';
+      } else if (activeLineIdx % 2 === 1 && lineProg > 0.62 && (scene.props || []).length > 0) {
+        chosenPresetKey = 'prop_focus';
+      } else if (sx < -0.15) {
+        chosenPresetKey = 'speaker_closeup_left';
+      } else if (sx > 0.15) {
+        chosenPresetKey = 'speaker_closeup_right';
+      } else {
+        chosenPresetKey = 'speaker_closeup_center';
+      }
+    }
+  }
+
+  const preset = presets[chosenPresetKey] || presets.two_shot;
   const basePos = camCfg.position || preset.position;
   const target = camCfg.target || preset.target;
   const fov = camCfg.fov || preset.fov;
 
-  // Subtle motivated zoomPush along view vector
-  const push = Number(camCfg.zoomPush || 0);
+  // Smooth cinematic dolly-in + subtle horizontal parallax arc
+  const push = Number(camCfg.zoomPush ?? 0.18);
   const progress = sceneDuration > 0 ? Math.min(1, Math.max(0, localTimeSec / sceneDuration)) : 0;
   const dir = new THREE.Vector3(target[0] - basePos[0], target[1] - basePos[1], target[2] - basePos[2]).normalize();
+  const swayX = Math.sin(localTimeSec * 0.55) * 0.08;
+  const swayY = Math.cos(localTimeSec * 0.42) * 0.02;
+
   const pos = [
-    basePos[0] + dir.x * push * progress,
-    basePos[1] + dir.y * push * progress,
+    basePos[0] + dir.x * push * progress + swayX,
+    basePos[1] + dir.y * push * progress + swayY,
     basePos[2] + dir.z * push * progress,
   ];
   return { pos, target, fov };
@@ -70,9 +106,9 @@ function computeGazeYaw(actor, allActors, activeSpeaker) {
 export function EpisodeStage({ timeline, timeSec, frameIdx }) {
   const { camera, invalidate, gl, scene: threeScene } = useThree();
 
-  const { activeScene, activeLine } = useMemo(() => {
+  const { activeScene, activeLine, activeLineIdx } = useMemo(() => {
     const scenes = timeline?.scenes || [];
-    if (scenes.length === 0) return { activeScene: null, activeLine: null };
+    if (scenes.length === 0) return { activeScene: null, activeLine: null, activeLineIdx: -1 };
 
     let chosenScene = scenes[0];
     for (let i = 0; i < scenes.length; i++) {
@@ -87,15 +123,17 @@ export function EpisodeStage({ timeline, timeSec, frameIdx }) {
     }
 
     let chosenLine = null;
+    let chosenIdx = -1;
     const lines = chosenScene.lines || [];
     for (let i = 0; i < lines.length; i++) {
       const ln = lines[i];
       if (timeSec >= ln.startSec && timeSec <= ln.endSec) {
         chosenLine = ln;
+        chosenIdx = i;
         break;
       }
     }
-    return { activeScene: chosenScene, activeLine: chosenLine };
+    return { activeScene: chosenScene, activeLine: chosenLine, activeLineIdx: chosenIdx };
   }, [timeline, timeSec]);
 
   const aspect = timeline?.meta?.aspect || '9:16';
@@ -106,8 +144,8 @@ export function EpisodeStage({ timeline, timeSec, frameIdx }) {
     }
     const dur = Math.max(0.1, (activeScene.endSec || 1) - (activeScene.startSec || 0));
     const localT = Math.max(0, timeSec - (activeScene.startSec || 0));
-    return resolveCamera(activeScene, aspect, localT, dur);
-  }, [activeScene, aspect, timeSec]);
+    return resolveCamera(activeScene, activeLine, activeLineIdx, aspect, localT, dur);
+  }, [activeScene, activeLine, activeLineIdx, aspect, timeSec]);
 
   useEffect(() => {
     camera.position.set(camState.pos[0], camState.pos[1], camState.pos[2]);

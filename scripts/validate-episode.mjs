@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 const VALID_CAST = new Set(['Alex', 'Claire', 'Max', 'Narrator']);
 const VALID_ACTORS = new Set(['Alex', 'Claire', 'Max']);
 const VALID_LOCATIONS = new Set(['ModernAccountingOffice', 'CoffeeShopTable', 'MinimalistStageWith3DChart']);
-const VALID_PROPS = new Set(['Floating3DBarChart', 'CashStack', 'TaxDocumentCard', 'LedgerScreen']);
+const VALID_PROPS = new Set(['LuxurySUV', 'Floating3DBarChart', 'CashStack', 'TaxDocumentCard', 'LedgerScreen']);
 
 export function validateEpisode(episode) {
   const errors = [];

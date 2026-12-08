@@ -131,7 +131,7 @@ export function App() {
           preserveDrawingBuffer: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
+          toneMappingExposure: 1.12,
         }}
         camera={{ position: [0, 1.5, 3.6], fov: 40, near: 0.1, far: 60 }}
         onCreated={({ gl }) => {
@@ -147,6 +147,7 @@ export function App() {
         subheadline={activeScene?.subheadline || ''}
         callout={activeScene?.callout || null}
         activeLine={activeLine}
+        captionMode={timeline?.meta?.captionMode || 'off'}
       />
     </div>
   );

@@ -123,6 +123,7 @@ function resolveBrowserExecutable() {
           'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
         ]
       : [
+          '/home/vps-ubuntu2/remotion_engine_acc/node_modules/.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell',
           '/usr/bin/chromium',
           '/usr/bin/chromium-browser',
           '/usr/bin/google-chrome',
@@ -168,6 +169,7 @@ async function main() {
   const outDir = path.resolve(args.out || path.join(PROJECT_ROOT, 'output', episode.meta.id));
   const aspect = args.format || episode.meta.aspect || '9:16';
   const fps = Number(args.fps || episode.meta.fps || 24);
+  const captionMode = String(args.captions || episode.meta.captionMode || 'off');
   const glMode = String(args.gl || (process.platform === 'linux' ? 'swiftshader' : 'swiftshader')).toLowerCase();
   const width = aspect === '16:9' ? 1920 : 1080;
   const height = aspect === '16:9' ? 1080 : 1920;
@@ -250,6 +252,7 @@ async function main() {
       ...episode.meta,
       aspect,
       fps,
+      captionMode,
       width,
       height,
       durationSec: targetDurationSec,
